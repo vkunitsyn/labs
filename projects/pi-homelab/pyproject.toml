@@ -1,0 +1,13 @@
+[project]
+name = "pi-homelab"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "pyinfra>=3.11.3",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["I"]
