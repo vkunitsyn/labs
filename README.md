@@ -34,8 +34,9 @@ Each language implementation is fully independent:
 - Line endings and diffs are normalized via `.gitattributes`
 
 ### Commits
-- Small, focused commits
-- Formatting changes are kept separate from logic changes
+Run `pre-commit install` once after cloning. Use `type(scope): summary` with a
+short, imperative summary, e.g. `feat(rate-limiter): add sliding window support`.
+Use the project name as the scope, or `repo` for shared changes.
 
 ---
 
