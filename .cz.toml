@@ -7,7 +7,7 @@ message_template = "{{change_type}}({{scope}}): {{summary}}"
 example = "feat(rate-limiter): add sliding window support"
 schema = "<type>(<scope>)[!]: <summary>"
 # Match the subject only; optional bodies and footers follow it.
-schema_pattern = '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)\((repo|rate-limiter)\)!?: [^\s\r\n][^\r\n]*(?:\r?\n|$)'
+schema_pattern = '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)\((repo|rate-limiter|pi-homelab)\)!?: [^\s\r\n][^\r\n]*(?:\r?\n|$)'
 
 [[tool.commitizen.customize.questions]]
 type = "list"
@@ -19,7 +19,7 @@ choices = ["feat", "fix", "docs", "style", "refactor", "perf", "test", "build", 
 type = "list"
 name = "scope"
 message = "Which project changed? (Use repo for shared changes.)"
-choices = ["repo", "rate-limiter"]
+choices = ["repo", "rate-limiter", "pi-homelab"]
 
 [[tool.commitizen.customize.questions]]
 type = "input"
