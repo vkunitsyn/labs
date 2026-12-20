@@ -27,6 +27,6 @@ repos:
         files: ^projects/rate-limiter/java/
       - id: pi-homelab-ruff-check
         name: "projects/pi-homelab: ruff check"
-        entry: uvx ruff@0.17.6 check
+        entry: uv run --project projects/pi-homelab --locked ruff check
         language: system
         files: ^projects/pi-homelab/.*\.py$
