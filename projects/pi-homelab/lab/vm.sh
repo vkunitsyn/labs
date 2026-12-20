@@ -42,16 +42,16 @@ if device=$(blkid -U "$uuid"); then
         exit 1
     fi
 elif [ "$action" = initialize ]; then
-    # The lab VM has one 8 GiB system disk and one 2 GiB data disk.
+    # The lab VM has one 8 GiB system disk and one 4 GiB data disk.
     device=/dev/vdb
     size=$(lsblk -bdnr -o SIZE "$device")
     types=$(lsblk -nr -o TYPE "$device")
     mounts=$(lsblk -nr -o MOUNTPOINTS "$device")
     signatures=$(wipefs --no-act --noheadings --output TYPE "$device")
 
-    if [ "$size" != 2147483648 ] || [ "$types" != disk ] ||
+    if [ "$size" != 4294967296 ] || [ "$types" != disk ] ||
        [ -n "$mounts" ] || [ -n "$signatures" ]; then
-        echo "Expected a blank, unmounted 2 GiB disk at $device. Stopping." >&2
+        echo "Expected a blank, unmounted 4 GiB disk at $device. Stopping." >&2
         lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS "$device" >&2
         exit 1
     fi
@@ -79,7 +79,7 @@ case "${1:-}" in
                 echo "The existing instance is missing its named data disk: $disk" >&2
                 exit 1
             fi
-            limactl disk create "$disk" --size 2GiB --format raw
+            limactl disk create "$disk" --size 4GiB --format raw
             action=initialize
         fi
 
