@@ -4,6 +4,16 @@ Run commands from `projects/pi-homelab` on a Mac with `uv` and Lima.
 [deploy.py](deploy.py) defines the order for both targets. The inventory selects the host
 and its filesystems.
 
+## Kernel prerequisites
+
+Both targets need the cgroup v2 `cpu` and `memory` controllers. The deploy checks
+`/sys/fs/cgroup/cgroup.controllers` before making changes.
+
+On Raspberry Pi OS, if `memory` is missing, back up `/boot/firmware/cmdline.txt` and
+append the missing flags `cgroup_memory=1 cgroup_enable=memory` to its **single line**.
+Keep the other boot arguments intact. Reboot and run the preview again.
+If both controllers are available, leave the boot settings alone.
+
 ## Test in Lima
 
 ```sh
