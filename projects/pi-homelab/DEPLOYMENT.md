@@ -48,10 +48,36 @@ uv run pyinfra inventories/pi.py checks/storage.py --dry
 
 If the `rpi-swap` configuration changed, reboot the Pi when convenient to apply it.
 
-## Hermes
+## Activate Hermes on a fresh Pi
 
-The deploy leaves a new Gateway disabled and preserves an existing service’s state.
-[Sandbox settings](provision/hermes_sandbox.py) apply to the Hermes terminal.
-The deploy leaves running containers alone. Configure the provider and credentials
-before enabling the Gateway as `hermes`.
-Keep secrets out of Git. Run `hermes update` manually as `hermes` to upgrade.
+Pyinfra configures the [sandbox](provision/hermes_sandbox.py) and installs the Gateway
+without enabling it. Skip this step on the VM and on an already configured Pi.
+
+Run the block on the Mac. Enter credentials only at the interactive prompts. Choose the
+model provider and messaging channel, restrict access to your own account and decline
+any offer to reinstall or start the service. Confirm activation after checking the allowlist.
+
+```sh
+ssh -t pi '
+  runtime=/run/user/$(id -u hermes) &&
+  sudo -Hu hermes env XDG_RUNTIME_DIR="$runtime" DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" bash -ec "
+    if systemctl --user is-active --quiet hermes-gateway.service; then
+      echo Gateway already active
+      exit 0
+    fi
+    cd ~
+    umask 077
+    .local/bin/hermes setup model
+    .local/bin/hermes setup gateway
+    if test -f .hermes/.env; then chmod 600 .hermes/.env; fi
+    read -rp \"Allowlist verified. Start Gateway? [y/N] \" answer
+    [[ \$answer == y ]] || exit 0
+    systemctl --user enable --now hermes-gateway.service
+    systemctl --user is-enabled hermes-gateway.service
+    systemctl --user is-active hermes-gateway.service
+  "
+'
+```
+
+Expect `enabled` and `active`. Send a test message from the allowed account to verify delivery.
+Keep credentials on the Pi and out of Git. Run `hermes update` manually as `hermes` to upgrade.
