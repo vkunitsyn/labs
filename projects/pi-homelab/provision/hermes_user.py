@@ -4,7 +4,9 @@ from pyinfra import host
 from pyinfra.api import operation
 from pyinfra.facts.files import File
 from pyinfra.facts.server import Command
-from pyinfra.operations import files, server
+from pyinfra.operations import apt, files, server
+
+apt.packages(name="Install user D-Bus and UID mapping tools", packages=["dbus-user-session", "uidmap"], _sudo=True)
 
 
 @operation()
