@@ -51,5 +51,7 @@ If the `rpi-swap` configuration changed, reboot the Pi when convenient to apply 
 ## Hermes
 
 The deploy leaves a new Gateway disabled and preserves an existing service’s state.
-Configure the agent, credentials and sandbox before enabling the Gateway as `hermes`.
+[Sandbox settings](provision/hermes_sandbox.py) apply to the Hermes terminal.
+The deploy leaves running containers alone. Configure the provider and credentials
+before enabling the Gateway as `hermes`.
 Keep secrets out of Git. Run `hermes update` manually as `hermes` to upgrade.
