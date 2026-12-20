@@ -28,7 +28,7 @@ and skips the Pi's exFAT partition and swap configuration.
 
 - `limactl stop pi-homelab` keeps the disks. Run `./lab/vm.sh create` to resume.
 - `./lab/vm.sh destroy` **deletes the VM and its data disk**.
-- `./lab/test-recreate.sh --destroy-test-vm` **deletes both**, rebuilds the lab and prints a second plan for review.
+- `./lab/test-recreate.sh --destroy-test-vm` **deletes both**, rebuilds the lab, checks services after reboot and fails if a second deploy changes anything.
 
 ## Deploy to the Pi
 
